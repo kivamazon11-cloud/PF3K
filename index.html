@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sushis PF3K</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header">
+    <div class="container">
+        <h1>Sushis PF3K 🍣</h1>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showMenu()">Menu</a></li>
+                <li><a href="#" onclick="showPanier()">Panier</a></li>
+                <li><a href="#" onclick="showContact()">Contact</a></li>
+            </ul>
+        </nav>
+        <div id="mini-cart" onclick="showPanier()">
+            🛒 <span id="cart-count">0</span> articles - <span id="cart-sum">0€</span>
+        </div>
+    </div>
+</header>
+
+<section id="hero" class="menu-background">
+    <div id="hero-content">
+        <h2>Sushis Tahitian Style</h2>
+        <p>Découvrez nos délicieux sushis, frais et savoureux !</p>
+    </div>
+</section>
+
+<section id="menu" class="container">
+    <h2>Notre Menu 🍣</h2>
+    <div class="menu-items">
+        <div class="menu-item" data-name="Petite barquette" data-price="15">
+            <h3>Petite barquette</h3>
+            <p>15 pièces</p>
+            <span class="price">15€</span>
+            <button class="add-btn">Ajouter</button>
+        </div>
+
+        <div class="menu-item" data-name="Moyenne barquette" data-price="30">
+            <h3>Moyenne barquette</h3>
+            <p>30 pièces</p>
+            <span class="price">30€</span>
+            <button class="add-btn">Ajouter</button>
+        </div>
+
+        <div class="menu-item" data-name="Grande barquette" data-price="50">
+            <h3>Grande barquette</h3>
+            <p>50 pièces</p>
+            <span class="price">50€</span>
+            <button class="add-btn">Ajouter</button>
+        </div>
+
+        <div class="menu-item" data-name="Grande barquette" data-price="50">
+            <h3>moyenne barquette millenium </h3>
+            <p>sushis chaud grattiné spécial</p>
+            <span class="price">20€</span>
+            <button class="add-btn">Ajouter</button>
+        </div>
+
+        <div class="menu-item" data-name="Grande barquette" data-price="50">
+            <h3> grande barquette millenium </h3>
+            <p>sushis chaud grattiné spécial</p>
+            <span class="price">35€</span>
+            <button class="add-btn">Ajouter</button>
+        </div>
+    </div>
+</section>
+
+<section id="panier" class="container">
+    <h2>Votre Panier 🛒</h2>
+    <div id="cart-items"></div>
+    <p id="cart-total">Total : 0€</p>
+
+    <div class="cart-form">
+        <h3>Informations pour la commande</h3>
+        <form id="orderForm" action="https://formspree.io/f/xgvggbby" method="POST">
+            <input type="text" name="name" id="fullName" placeholder="Nom & Prénom" required>
+            <input type="email" name="_replyto" id="email" placeholder="Email" required list="emailList">
+            <datalist id="emailList">
+                <option value="example@email.com">
+                <option value="autre@email.com">
+            </datalist>
+            <input type="text" name="address" id="address" placeholder="Adresse complète" required>
+            <input type="text" name="city" id="city" placeholder="Ville" required>
+            <input type="text" name="postalCode" id="postalCode" placeholder="Code postal" required>
+            <input type="hidden" name="message" id="orderMessage">
+            <button type="submit" id="checkout">Commander</button>
+        </form>
+    </div>
+
+    <button class="clear" onclick="clearCart()">Vider le panier</button>
+</section>
+
+<section id="contact" class="container">
+    <h2>Contact</h2>
+    <form action="https://formspree.io/f/xgvggbby" method="POST">
+        <input type="text" name="name" placeholder="Nom" required>
+        <input type="email" name="_replyto" placeholder="Email" required>
+        <textarea name="message" placeholder="Message" required></textarea>
+        <button type="submit">Envoyer</button>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Sushis PF3K</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
